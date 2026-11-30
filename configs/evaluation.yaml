@@ -1,0 +1,8 @@
+datasets:
+  - RefCOCO
+  - RefCOCO+
+  - RefCOCOg
+  - PhraseCut
+metrics:
+  box_iou_thresholds: [0.5, 0.75]
+  mask_iou_threshold: 0.5
