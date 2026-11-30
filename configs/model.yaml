@@ -1,0 +1,8 @@
+clip:
+  model_id: openai/clip-vit-base-patch32
+grounding_dino:
+  model_id: IDEA-Research/grounding-dino-tiny
+sam2:
+  # Supply the official SAM 2 config name and local checkpoint path.
+  config: null
+  checkpoint: null
