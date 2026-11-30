@@ -1,0 +1,9 @@
+{
+  "raw_annotation_count": 3811,
+  "sample_count": 64,
+  "valid_sample_count": 64,
+  "issue_count": 0,
+  "mean_target_area_fraction": 0.19608620535483884,
+  "experiment_id": "dataset_statistics",
+  "timestamp_utc": "2026-11-30T19:13:34.909211+00:00"
+}
