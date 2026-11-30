@@ -15,6 +15,11 @@ def _as_list(value):
     return list(value)
 
 
+def _normalize_prompt(expression: str) -> str:
+    prompt = expression.strip()
+    return prompt if prompt.endswith(".") else f"{prompt}."
+
+
 class GroundingDINODetector:
     """Produce all thresholded candidate boxes for a referring expression."""
 
@@ -48,9 +53,7 @@ class GroundingDINODetector:
         ):
             raise ValueError("max_candidates must be None or a non-negative integer.")
         rgb = image.convert("RGB")
-        prompt = expression.strip()
-        if not prompt.endswith("."):
-            prompt = f"{prompt}."
+        prompt = _normalize_prompt(expression)
         inputs = self.processor(images=rgb, text=prompt, return_tensors="pt")
         inputs = {key: value.to(self.device) for key, value in inputs.items()}
         with self.torch.inference_mode():

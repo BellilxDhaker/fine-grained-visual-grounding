@@ -9,7 +9,8 @@ from PIL import Image
 
 
 def _pooled_features(output):
-    return output.pooler_output if hasattr(output, "pooler_output") else output
+    features = getattr(output, "pooler_output", None)
+    return output if features is None else features
 
 
 class CLIPEncoder:
