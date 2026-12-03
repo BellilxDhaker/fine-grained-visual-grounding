@@ -3,6 +3,9 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
 *.egg-info/
 build/
 dist/
@@ -13,8 +16,11 @@ datasets/processed/*
 !datasets/processed/refcoco_d/
 datasets/processed/refcoco_d/*
 !datasets/processed/refcoco_d/sample.json
+!datasets/processed/refcoco_d/official_grouped_split.json
+!datasets/processed/refcoco_d/target_masks.json
 checkpoints/
 *.pth
 *.pt
 *.safetensors
 outputs/**
+fvg_project.zip
