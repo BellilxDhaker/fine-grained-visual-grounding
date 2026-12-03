@@ -45,7 +45,7 @@ def device_metadata(device: str | None = None) -> dict:
     except ImportError as exc:
         raise ImportError("Device metadata requires torch.") from exc
     selected = get_device(device or "auto")
-    metadata = {"device": selected, "torch_version": torch.__version__}
+    metadata: dict[str, object] = {"device": selected, "torch_version": torch.__version__}
     if selected.startswith("cuda") and torch.cuda.is_available():
         index = torch.device(selected).index or 0
         metadata.update(
