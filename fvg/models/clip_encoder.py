@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
+from typing import Any, cast
 
 import numpy as np
 from PIL import Image
@@ -26,7 +27,8 @@ class CLIPEncoder:
         self.torch = torch
         self.device = torch.device(device)
         self.processor = CLIPProcessor.from_pretrained(model_id)
-        self.model = CLIPModel.from_pretrained(model_id).to(self.device).eval()
+        model = cast(Any, CLIPModel.from_pretrained(model_id))
+        self.model = model.to(self.device).eval()
         self.model_id = model_id
 
     def encode_image(self, image: Image.Image) -> np.ndarray:

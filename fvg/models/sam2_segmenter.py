@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 
 import numpy as np
 from PIL import Image
@@ -29,18 +30,17 @@ class SAM2Segmenter:
         model = build_sam2(config, str(checkpoint_path), device=device)
         self.predictor = SAM2ImagePredictor(model)
 
-    def predict(self, image: Image.Image, box: list[float], multimask_output: bool = True):
+    @staticmethod
+    def _prompt_box(image: Image.Image, box: Sequence[float]) -> np.ndarray:
         if len(box) != 4 or not all(math.isfinite(float(value)) for value in box):
             raise ValueError("A box prompt must contain four finite coordinates.")
-        rgb = image.convert("RGB")
-        prompt_box = clamp_box(list(map(float, box)), rgb.width, rgb.height)
+        prompt_box = clamp_box(list(map(float, box)), image.width, image.height)
         if prompt_box[2] <= prompt_box[0] or prompt_box[3] <= prompt_box[1]:
             raise ValueError("A box prompt must have a positive area inside the image.")
-        self.predictor.set_image(np.asarray(rgb))
-        masks, scores, _ = self.predictor.predict(
-            box=np.asarray(prompt_box, dtype=np.float32),
-            multimask_output=multimask_output,
-        )
+        return np.asarray(prompt_box, dtype=np.float32)
+
+    def _predict_prompt(self, prompt_box: np.ndarray, multimask_output: bool):
+        masks, scores, _ = self.predictor.predict(box=prompt_box, multimask_output=multimask_output)
         mask_array = np.asarray(masks)
         score_array = np.asarray(scores, dtype=float)
         if not mask_array.size or len(mask_array) != len(score_array):
@@ -48,3 +48,26 @@ class SAM2Segmenter:
         if not np.isfinite(score_array).all():
             raise ValueError("SAM 2 returned a non-finite mask score.")
         return mask_array, score_array
+
+    def set_image(self, image: Image.Image) -> None:
+        rgb = image.convert("RGB")
+        self.predictor.set_image(np.asarray(rgb))
+
+    def predict_boxes(
+        self,
+        image: Image.Image,
+        boxes: Sequence[Sequence[float]],
+        multimask_output: bool = True,
+    ) -> list[tuple[np.ndarray, np.ndarray]]:
+        if not boxes:
+            return []
+        rgb = image.convert("RGB")
+        prompts = [self._prompt_box(rgb, box) for box in boxes]
+        self.set_image(rgb)
+        return [self._predict_prompt(prompt, multimask_output) for prompt in prompts]
+
+    def predict(
+        self, image: Image.Image, box: Sequence[float], multimask_output: bool = True
+    ) -> tuple[np.ndarray, np.ndarray]:
+        results = self.predict_boxes(image, [box], multimask_output=multimask_output)
+        return results[0]

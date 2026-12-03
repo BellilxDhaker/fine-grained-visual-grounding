@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import inspect
+from typing import Any
 
 from PIL import Image
 
@@ -78,9 +79,9 @@ class GroundingDINODetector:
         labels = _as_list(raw_labels)
         if not len(boxes) == len(scores) == len(labels):
             raise ValueError("Grounding DINO returned inconsistent boxes, scores, and labels.")
-        candidates = [
+        candidates: list[dict[str, Any]] = [
             {"box": [float(value) for value in box], "detection_score": float(score), "label": str(label)}
-            for box, score, label in zip(boxes, scores, labels)
+            for box, score, label in zip(boxes, scores, labels, strict=True)
         ]
         candidates.sort(key=lambda item: item["detection_score"], reverse=True)
         return candidates if max_candidates is None else candidates[:max_candidates]
