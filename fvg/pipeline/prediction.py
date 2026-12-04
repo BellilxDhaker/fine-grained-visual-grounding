@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
 
 import numpy as np
 
@@ -13,9 +12,9 @@ class CandidatePrediction:
     box: list[float]
     detection_score: float
     label: str = ""
-    clip_score: Optional[float] = None
-    mask: Optional[np.ndarray] = None
-    mask_score: Optional[float] = None
+    clip_score: float | None = None
+    mask: np.ndarray | None = None
+    mask_score: float | None = None
     selected: bool = False
 
     def to_record(self) -> dict:

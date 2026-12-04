@@ -100,8 +100,7 @@ def save_markdown_table(records: list[dict], output_path: str | Path) -> Path:
         "| " + " | ".join("---" for _ in columns) + " |",
     ]
     lines.extend(
-        "| " + " | ".join(cell(record.get(column)) for column in columns) + " |"
-        for record in safe_records
+        "| " + " | ".join(cell(record.get(column)) for column in columns) + " |" for record in safe_records
     )
     path = Path(output_path)
     path.parent.mkdir(parents=True, exist_ok=True)
