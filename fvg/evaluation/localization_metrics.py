@@ -15,9 +15,7 @@ def box_iou(box_a, box_b) -> float:
     bx1, by1, bx2, by2 = coordinates[4:]
     if ax2 < ax1 or ay2 < ay1 or bx2 < bx1 or by2 < by1:
         raise ValueError("Box coordinates must be ordered as [x_min, y_min, x_max, y_max].")
-    intersection = max(0.0, min(ax2, bx2) - max(ax1, bx1)) * max(
-        0.0, min(ay2, by2) - max(ay1, by1)
-    )
+    intersection = max(0.0, min(ax2, bx2) - max(ax1, bx1)) * max(0.0, min(ay2, by2) - max(ay1, by1))
     area_a = max(0.0, ax2 - ax1) * max(0.0, ay2 - ay1)
     area_b = max(0.0, bx2 - bx1) * max(0.0, by2 - by1)
     union = area_a + area_b - intersection

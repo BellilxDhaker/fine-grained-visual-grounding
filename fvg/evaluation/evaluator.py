@@ -44,9 +44,7 @@ def summarize_localization(samples: Iterable[dict], thresholds: Sequence[float] 
     }
     for threshold in values:
         key = f"accuracy_at_{threshold:g}"
-        summary[key] = (
-            float((scores[defined] >= threshold).mean()) if defined.any() else float("nan")
-        )
+        summary[key] = float((scores[defined] >= threshold).mean()) if defined.any() else float("nan")
     return summary
 
 
@@ -56,10 +54,10 @@ def summarize_segmentation(predicted_masks, target_masks) -> dict:
         raise ValueError("Predicted and target mask counts differ.")
     if not predictions:
         raise ValueError("Cannot evaluate an empty mask collection.")
-    scores = [mask_iou(pred, truth) for pred, truth in zip(predictions, targets)]
+    scores = [mask_iou(pred, truth) for pred, truth in zip(predictions, targets, strict=True)]
     true_positive = sum(
         int(np.logical_and(np.asarray(pred, dtype=bool), np.asarray(truth, dtype=bool)).sum())
-        for pred, truth in zip(predictions, targets)
+        for pred, truth in zip(predictions, targets, strict=True)
     )
     predicted_positive = sum(int(np.asarray(pred, dtype=bool).sum()) for pred in predictions)
     target_positive = sum(int(np.asarray(truth, dtype=bool).sum()) for truth in targets)
@@ -81,7 +79,7 @@ def candidate_rank_accuracy(candidate_lists, target_boxes, iou_threshold: float 
     if not lists:
         raise ValueError("Cannot evaluate an empty candidate collection.")
     correct = []
-    for candidates, target in zip(lists, targets):
+    for candidates, target in zip(lists, targets, strict=True):
         selected = next((candidate for candidate in candidates if candidate.get("selected")), None)
         if selected is None:
             correct.append(float("nan"))
