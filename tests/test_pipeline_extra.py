@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from src.pipeline.grounding_pipeline import GroundingPipeline
+from fvg.pipeline.grounding_pipeline import GroundingPipeline
 
 
 class FakeDetector:
@@ -17,11 +17,14 @@ class FakeSegmenter:
     def __init__(self):
         self.calls = []
 
-    def predict(self, image, box):
-        self.calls.append(list(box))
-        masks = np.zeros((2, 4, 4), dtype=bool)
-        masks[1, 0:2, 0:2] = True
-        return masks, np.array([0.2, 0.8])
+    def predict_boxes(self, image, boxes, multimask_output=True):
+        results = []
+        for box in boxes:
+            self.calls.append(list(box))
+            masks = np.zeros((2, 4, 4), dtype=bool)
+            masks[1, 0:2, 0:2] = True
+            results.append((masks, np.array([0.2, 0.8])))
+        return results
 
 
 def test_pipeline_selects_best_mask_for_selected_candidate():

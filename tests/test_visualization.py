@@ -3,11 +3,11 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from src.visualization.architecture import save_architecture_diagram
-from src.visualization.bounding_boxes import plot_candidates
-from src.visualization.comparison import plot_pipeline_comparison
-from src.visualization.plots import save_iou_distribution, save_latency_comparison
-from src.visualization.segmentation import plot_mask_overlay
+from fvg.visualization.architecture import save_architecture_diagram
+from fvg.visualization.bounding_boxes import plot_candidates
+from fvg.visualization.comparison import plot_pipeline_comparison
+from fvg.visualization.plots import save_iou_distribution, save_latency_comparison
+from fvg.visualization.segmentation import plot_mask_overlay
 
 
 def make_image():
@@ -40,12 +40,14 @@ def test_plot_mask_overlay_validates_mask_shape(tmp_path):
 def test_plot_pipeline_comparison_writes_figure(tmp_path):
     mask = np.zeros((8, 8), dtype=bool)
     mask[1:3, 1:3] = True
-    candidates = [{
-        "box": [1, 1, 4, 4],
-        "detection_score": 0.9,
-        "selected": True,
-        "mask": mask,
-    }]
+    candidates = [
+        {
+            "box": [1, 1, 4, 4],
+            "detection_score": 0.9,
+            "selected": True,
+            "mask": mask,
+        }
+    ]
     path = tmp_path / "comparison.png"
     fig = plot_pipeline_comparison(make_image(), candidates, "Baseline", path)
     assert path.is_file()

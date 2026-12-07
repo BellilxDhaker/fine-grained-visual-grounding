@@ -5,9 +5,9 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from src.models.clip_encoder import CLIPEncoder
-from src.models.grounding_dino import GroundingDINODetector
-from src.models.sam2_segmenter import SAM2Segmenter
+from fvg.models.clip_encoder import CLIPEncoder
+from fvg.models.grounding_dino import GroundingDINODetector
+from fvg.models.sam2_segmenter import SAM2Segmenter
 
 
 class FakeTensor:
@@ -134,11 +134,13 @@ class FakeGroundingProcessor:
 
     def post_process_grounded_object_detection(self, outputs, input_ids, **kwargs):
         self.received_input_ids = input_ids
-        return [{
-            "boxes": FakeTensor([[0, 0, 1, 1], [2, 2, 3, 3]]),
-            "scores": FakeTensor([0.4, 0.9]),
-            "labels": ["first", "second"],
-        }]
+        return [
+            {
+                "boxes": FakeTensor([[0, 0, 1, 1], [2, 2, 3, 3]]),
+                "scores": FakeTensor([0.4, 0.9]),
+                "labels": ["first", "second"],
+            }
+        ]
 
 
 class FakeGroundingModel:
@@ -181,9 +183,11 @@ class FakeSAM2Predictor:
         self.image = None
         self.box = None
         self.multimask_output = None
+        self.image_calls = 0
 
     def set_image(self, image):
         self.image = image
+        self.image_calls += 1
 
     def predict(self, box, multimask_output):
         self.box = box
@@ -205,6 +209,16 @@ def test_sam2_segmenter_clamps_box_and_returns_mask_arrays():
     assert masks.shape == (2, 4, 4)
     assert scores.tolist() == pytest.approx([0.1, 0.9])
     assert segmenter.predictor.box.tolist() == pytest.approx([0.0, 0.0, 4.0, 4.0])
+
+
+def test_sam2_segmenter_sets_image_once_for_multiple_box_prompts():
+    segmenter = make_segmenter()
+    results = segmenter.predict_boxes(
+        Image.new("RGB", (4, 4)), [[0, 0, 2, 2], [2, 2, 4, 4]], multimask_output=False
+    )
+    assert len(results) == 2
+    assert segmenter.predictor.image_calls == 1
+    assert segmenter.predictor.multimask_output is False
 
 
 def test_sam2_segmenter_validates_box_and_configuration():

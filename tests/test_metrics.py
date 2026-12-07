@@ -3,10 +3,10 @@ import math
 import numpy as np
 import pytest
 
-from src.evaluation.evaluator import candidate_rank_accuracy, summarize_segmentation
-from src.evaluation.localization_metrics import box_iou, localization_accuracy
-from src.evaluation.segmentation_metrics import mask_iou
-from src.processing.image_processor import clamp_box
+from fvg.evaluation.evaluator import candidate_rank_accuracy, summarize_segmentation
+from fvg.evaluation.localization_metrics import box_iou, localization_accuracy
+from fvg.evaluation.segmentation_metrics import mask_iou
+from fvg.processing.image_processor import clamp_box
 
 
 def test_box_iou_and_empty_prediction_accuracy():
@@ -26,10 +26,12 @@ def test_clamp_box_orders_and_bounds_coordinates():
 
 
 def test_candidate_rank_accuracy_uses_selected_candidate():
-    candidates = [[
-        {"box": [0, 0, 1, 1], "selected": False},
-        {"box": [2, 2, 4, 4], "selected": True},
-    ]]
+    candidates = [
+        [
+            {"box": [0, 0, 1, 1], "selected": False},
+            {"box": [2, 2, 4, 4], "selected": True},
+        ]
+    ]
     assert candidate_rank_accuracy(candidates, [[2, 2, 4, 4]]) == 1.0
 
 

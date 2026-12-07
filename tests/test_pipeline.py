@@ -1,7 +1,7 @@
 import numpy as np
 from PIL import Image
 
-from src.pipeline.grounding_pipeline import GroundingPipeline
+from fvg.pipeline.grounding_pipeline import GroundingPipeline
 
 
 def candidate_records():

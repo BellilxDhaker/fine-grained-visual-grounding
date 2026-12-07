@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pytest
 
-from src.utils.io import save_metrics, save_records
+from fvg.utils.io import save_metrics, save_records
 
 
 @pytest.mark.parametrize("experiment_id", ["../escape", "a/b", "a\\b", "", ".", ".."])

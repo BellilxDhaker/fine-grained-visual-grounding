@@ -1,12 +1,11 @@
 import sys
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
-from src.utils.checkpoint import checkpoint_info, require_checkpoint
-from src.utils.device import device_metadata, get_device
-from src.utils.reproducibility import set_seed
+from fvg.utils.checkpoint import checkpoint_info, require_checkpoint
+from fvg.utils.device import device_metadata, get_device
+from fvg.utils.reproducibility import set_seed
 
 
 class FakeCuda:

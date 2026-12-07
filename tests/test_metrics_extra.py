@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from src.evaluation.evaluator import candidate_rank_accuracy, summarize_localization
-from src.evaluation.localization_metrics import box_iou
+from fvg.evaluation.evaluator import candidate_rank_accuracy, summarize_localization
+from fvg.evaluation.localization_metrics import box_iou
 
 
 def test_summarize_localization_uses_configured_thresholds_and_reports_coverage():

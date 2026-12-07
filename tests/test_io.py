@@ -3,13 +3,11 @@ import json
 
 import pytest
 
-from src.utils.io import save_markdown_table, save_metrics, save_records
+from fvg.utils.io import save_markdown_table, save_metrics, save_records
 
 
 def test_save_metrics_preserves_missing_values(tmp_path):
-    json_path, csv_path = save_metrics(
-        {"mean_iou": float("nan"), "num_samples": 3}, tmp_path, "sample"
-    )
+    json_path, csv_path = save_metrics({"mean_iou": float("nan"), "num_samples": 3}, tmp_path, "sample")
     assert json.loads(json_path.read_text(encoding="utf-8"))["mean_iou"] is None
     assert "mean_iou" in csv_path.read_text(encoding="utf-8")
 
