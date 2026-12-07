@@ -3,6 +3,10 @@ clip:
 grounding_dino:
   model_id: IDEA-Research/grounding-dino-tiny
 sam2:
-  # Supply the official SAM 2 config name and local checkpoint path.
+  enabled: false
+  # Official SAM 2 config name and local checkpoint path.
   config: null
   checkpoint: null
+  multimask_output: true
+  segment_all: false
+  mask_threshold: 0.0
