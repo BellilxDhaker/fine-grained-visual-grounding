@@ -19,8 +19,14 @@ def plot_candidates(image: Image.Image, candidates: list[dict], title: str, save
         axis.add_patch(Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False, color=color, linewidth=2))
         score = candidate.get("clip_score")
         score_label = f"CLIP {score:.3f}" if score is not None else f"det {candidate['detection_score']:.3f}"
-        axis.text(x1, y1, f"{index}: {score_label}", color="black", fontsize=9,
-                  bbox={"facecolor": color, "alpha": 0.8, "pad": 2})
+        axis.text(
+            x1,
+            y1,
+            f"{index}: {score_label}",
+            color="black",
+            fontsize=9,
+            bbox={"facecolor": color, "alpha": 0.8, "pad": 2},
+        )
     axis.set_title(title)
     axis.axis("off")
     fig.tight_layout()

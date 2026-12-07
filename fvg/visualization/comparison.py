@@ -19,8 +19,16 @@ def plot_pipeline_comparison(image: Image.Image, candidates: list[dict], title: 
     for candidate in candidates:
         x1, y1, x2, y2 = candidate["box"]
         selected = candidate.get("selected", False)
-        axes[1].add_patch(Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False,
-                                    edgecolor="lime" if selected else "orange", linewidth=2))
+        axes[1].add_patch(
+            Rectangle(
+                (x1, y1),
+                x2 - x1,
+                y2 - y1,
+                fill=False,
+                edgecolor="lime" if selected else "orange",
+                linewidth=2,
+            )
+        )
     axes[1].set_title("Candidates (selected in green)")
     axes[2].imshow(rgb)
     selected = next((item for item in candidates if item.get("selected")), None)
